@@ -1,0 +1,31 @@
+[package]
+name = "display-hub"
+version = "0.1.0"
+description = "Display Hub — Gerenciador de Telas e TVs para Windows 10 e 11"
+authors = ["Pedro Henrique", "Display Hub Contributors"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+tauri-plugin-shell = "2.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Dependência direta para a API nativa do Windows (Win32 CCD / GDI)
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58.0", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_SystemInformation",
+    "Win32_Devices_Display",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

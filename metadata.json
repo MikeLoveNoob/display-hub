@@ -1,0 +1,8 @@
+{
+  "name": "Remix Display Hub",
+  "description": "Aplicativo premium para gerenciamento de monitores e TVs no Windows 10 e 11, projetado com Tauri 2, React e Rust.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
